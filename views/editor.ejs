@@ -1,0 +1,40 @@
+<%- include("_header") -%>
+
+<h1 class="mb-3"><%= model.id ? "Edit Book" : "Add Book" %></h1>
+
+<form method="post">
+  <div class="mb-3">
+    <label class="form-label">Title</label>
+    <input
+      class="form-control"
+      type="text"
+      name="title"
+      value="<%= model.title || "" %>"
+      required>
+  </div>
+
+  <div class="mb-3">
+    <label class="form-label">Author</label>
+    <input
+      class="form-control"
+      type="text"
+      name="author"
+      value="<%= model.author || "" %>"
+      required>
+  </div>
+
+  <div class="mb-3">
+    <label class="form-label">Comments</label>
+    <input
+      class="form-control"
+      type="text"
+      name="comments"
+      value="<%= model.comments || "" %>">
+  </div>
+
+  <button class="btn btn-success" type="submit">
+    <%= model.id ? "Save Changes" : "Create Book" %>
+  </button>
+</form>
+
+<%- include("_footer") -%>
